@@ -128,12 +128,15 @@ export default function App() {
 
   if (!config) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-pine-950 text-parchment-100">
-        <div className="text-center space-y-3">
+      <div className="min-h-screen flex items-center justify-center bg-pine-950 text-parchment-100 px-6">
+        <div className="text-center space-y-3 max-w-md">
           <div className="w-14 h-14 mx-auto rounded-full border border-gold-500/40 flex items-center justify-center">
             <Sparkles className="w-6 h-6 text-gold-500 animate-pulse" />
           </div>
           <p className="font-serif text-2xl tracking-wider">ABBEY NOËL · Paisley...</p>
+          <p className="text-xs text-parchment-100/75 leading-relaxed">
+            Waking up the Render free-tier backend API. Please allow 30–50 seconds on the first visit.
+          </p>
         </div>
       </div>
     );
@@ -522,7 +525,6 @@ export default function App() {
                         : 'opacity-75 hover:opacity-100'
                     }`}
                   >
-                    <Map className="w-3.5 h-3.5" />
                     {isZh ? '真实街景地图 (OpenStreetMap)' : 'Real Street Map (GPS)'}
                   </button>
                 </div>
