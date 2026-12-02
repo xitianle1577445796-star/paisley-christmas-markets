@@ -3,6 +3,9 @@ import cors from "cors";
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import { initDatabase, getDbMode, db } from "./db.js";
 import { EVENT_PRESETS } from "./seedData.js";
 
@@ -265,6 +268,31 @@ app.delete("/api/gdpr/erase", async (req, res) => {
     message: "Your personal data and application have been permanently erased under UK GDPR Article 17 (Right to Erasure)."
   });
 });
+
+// 8. Serve Frontend Static Files (Vite dist)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const candidateDistPaths = [
+  path.join(__dirname, "..", "..", "dist"),
+  path.join(__dirname, "..", "..", "client", "dist"),
+  path.join(__dirname, "..", "..", "frontend", "dist"),
+  path.join(__dirname, "..", "dist"),
+  path.join(__dirname, "..", "public")
+];
+
+const distPath = candidateDistPaths.find((p) => fs.existsSync(path.join(p, "index.html")));
+
+if (distPath) {
+  console.log(`[SERVER] Serving frontend from: ${distPath}`);
+  app.use(express.static(distPath));
+
+  app.get(/^(?!\/api).*/, (req, res) => {
+    res.sendFile(path.join(distPath, "index.html"));
+  });
+} else {
+  console.warn("[SERVER] Frontend build (dist/index.html) not found. Checked:", candidateDistPaths);
+}
 
 initDatabase().then(() => {
   app.listen(PORT, () => {
