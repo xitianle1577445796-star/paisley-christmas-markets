@@ -37,7 +37,7 @@ The application uses a decoupled, HTTPS-secured cloud architecture with automate
 - `GET /api/config` — Retrieve active white-label site configuration and theme presets
 - `GET /api/chalets` — Fetch real-time chalet availability and booking statuses
 - `GET /api/traders` — Retrieve approved public traders for the directory and map
-- `POST /api/applications` — Submit a new trader stall application (locks chalet as `Pending`)
+- `POST /api/traders/apply` — Submit a new trader stall application (locks chalet as `Pending`)
 - `DELETE /api/gdpr/erase` — Self-service GDPR Right to Erasure for trader records
 ## 5. Local Development Setup
 
